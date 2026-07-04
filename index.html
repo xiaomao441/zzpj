@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>广东东软学院 - 官网复现 | 郑培杰 24215220213</title>
+    <style>
+        /* ===== 全局重置 & 字体 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "微软雅黑", "Helvetica Neue", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 顶部栏（学号姓名） ===== */
+        .top-bar {
+            background: #0a2f5a;
+            color: #fff;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar .student-info {
+            background: #ffd700;
+            color: #0a2f5a;
+            padding: 2px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .top-bar .links a {
+            color: #ccc;
+            margin-left: 18px;
+            transition: color 0.2s;
+        }
+
+        .top-bar .links a:hover {
+            color: #fff;
+        }
+
+        /* ===== 主头部 Logo + 搜索 ===== */
+        .header {
+            background: #ffffff;
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-area .logo-icon {
+            font-size: 38px;
+            font-weight: 900;
+            color: #0a2f5a;
+            letter-spacing: 1px;
+        }
+
+        .logo-area .logo-icon span {
+            color: #d4002a;
+        }
+
+        .logo-area .sub-title {
+            font-size: 13px;
+            color: #888;
+            border-left: 2px solid #ddd;
+            padding-left: 14px;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f0f2f5;
+            border-radius: 30px;
+            padding: 4px 4px 4px 18px;
+            border: 1px solid #e0e4ea;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #0a2f5a;
+            box-shadow: 0 0 0 3px rgba(10, 47, 90, 0.12);
+            background: #fff;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            font-size: 15px;
+            width: 220px;
+            outline: none;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #aaa;
+        }
+
+        .search-box button {
+            background: #0a2f5a;
+            color: #fff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.25s;
+            font-weight: 600;
+        }
+
+        .search-box button:hover {
+            background: #1a3f6a;
+        }
+
+        /* ===== 导航栏 ===== */
+        .nav-main {
+            background: #0a2f5a;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .nav-main .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+
+        .nav-main a {
+            color: #fff;
+            padding: 14px 22px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.2s;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+
+        .nav-main a:hover,
+        .nav-main a.active {
+            background: #ffd700;
+            color: #0a2f5a;
+        }
+
+        .nav-main a.active::after {
+            content: "▼";
+            font-size: 10px;
+            margin-left: 6px;
+        }
+
+        /* ===== 当前位置指示 ===== */
+        .breadcrumb {
+            background: #eef1f5;
+            padding: 12px 0;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px solid #dce0e6;
+        }
+
+        .breadcrumb span {
+            color: #0a2f5a;
+            font-weight: 600;
+        }
+
+        /* ===== 轮播图（动态图片效果） ===== */
+        .carousel-section {
+            margin: 30px 0;
+        }
+
+        .carousel {
+            position: relative;
+            height: 340px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+            background: #dce0e6;
+        }
+
+        .carousel-slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            width: 33.333%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .carousel-slide .slide-label {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 12px 34px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .carousel-slide:nth-child(1) {
+            background: linear-gradient(135deg, #0a2f5a, #1e4a7a);
+        }
+        .carousel-slide:nth-child(2) {
+            background: linear-gradient(135deg, #d4002a, #a00020);
+        }
+        .carousel-slide:nth-child(3) {
+            background: linear-gradient(135deg, #1a7a4a, #0f5a34);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .carousel-dots span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+        }
+
+        .carousel-dots span.active {
+            background: #ffd700;
+            border-color: #fff;
+            transform: scale(1.2);
+        }
+
+        /* ===== 新闻列表（多篇整齐排列 + 分页） ===== */
+        .news-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 30px 32px;
+            margin: 30px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .news-section .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eef1f5;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+        }
+
+        .news-section .section-title h2 {
+            font-size: 22px;
+            color: #0a2f5a;
+        }
+
+        .news-section .section-title .more {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 32px;
+        }
+
+        .news-item {
+            padding: 12px 0 16px;
+            border-bottom: 1px dashed #eef1f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item .title {
+            font-size: 15px;
+            color: #1a2a4a;
+            transition: color 0.2s;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .news-item .title:hover {
+            color: #d4002a;
+        }
+
+        .news-item .date {
+            font-size: 13px;
+            color: #999;
+            white-space: nowrap;
+            margin-left: 18px;
+        }
+
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 8px 18px;
+            border: 1px solid #dce0e6;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            color: #333;
+        }
+
+        .pagination button:hover {
+            background: #f0f2f5;
+        }
+
+        .pagination button.active-page {
+            background: #0a2f5a;
+            color: #fff;
+            border-color: #0a2f5a;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ===== 底部 ===== */
+        .footer {
+            background: #0a2f5a;
+            color: #ccc;
+            padding: 32px 0 20px;
+            margin-top: 40px;
+            border-top: 4px solid #ffd700;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer .student-badge {
+            background: #ffd700;
+            color: #0a2f5a;
+            display: inline-block;
+            padding: 4px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .header .container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box input {
+                width: 140px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel {
+                height: 220px;
+            }
+
+            .nav-main .container {
+                justify-content: center;
+            }
+
+            .nav-main a {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+
+            .top-bar .container {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel {
+                height: 160px;
+            }
+            .carousel-slide .slide-label {
+                font-size: 16px;
+                padding: 8px 18px;
+            }
+            .search-box input {
+                width: 100px;
+            }
+            .search-box button {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== 顶部栏：学号姓名（必须出现） ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <div>
+                <span class="student-info">👤 郑培杰 | 24215220213</span>
+                <span style="margin-left: 16px; font-size:13px; color:#aaa;">广东东软学院 · 补考实验</span>
+            </div>
+            <div class="links">
+                <a href="#">校园邮箱</a>
+                <a href="#">智慧校园</a>
+                <a href="#">English</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 头部 Logo + 搜索 ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-icon">东软<span>·</span>NUIT</div>
+                <div class="sub-title">广东东软学院<br /><span style="font-size:12px;color:#aaa;">Neusoft Institute of Technology</span></div>
+            </div>
+            <div class="search-box" id="searchBox">
+                <input type="text" id="searchInput" placeholder="搜索新闻、通知..." />
+                <button id="searchBtn">搜索</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 导航栏（分类导航可点击） ===== -->
+    <nav class="nav-main">
+        <div class="container">
+            <a href="#" class="active">首页</a>
+            <a href="#">学校概况</a>
+            <a href="#">院系设置</a>
+            <a href="#">招生就业</a>
+            <a href="#">教学科研</a>
+            <a href="#">校园文化</a>
+            <a href="#">校友服务</a>
+            <a href="#">信息公开</a>
+        </div>
+    </nav>
+
+    <!-- ===== 当前位置（浏览位置展示） ===== -->
+    <div class="breadcrumb">
+        <div class="container">
+            📍 当前位置：<span>首页</span> ＞ 新闻动态
+        </div>
+    </div>
+
+    <!-- ===== 主内容 ===== -->
+    <main class="container">
+
+        <!-- 轮播图（动态图片效果） -->
+        <section class="carousel-section">
+            <div class="carousel" id="carousel">
+                <div class="carousel-slides" id="carouselSlides">
+                    <div class="carousel-slide"><span class="slide-label">🏫 东软校园 · 2026 新风貌</span></div>
+                    <div class="carousel-slide"><span class="slide-label">📚 教学成果展 · 创新实践</span></div>
+                    <div class="carousel-slide"><span class="slide-label">🎓 毕业季 · 逐梦未来</span></div>
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                    <span class="active" data-index="0"></span>
+                    <span data-index="1"></span>
+                    <span data-index="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新闻列表 + 分页 -->
+        <section class="news-section" id="newsSection">
+            <div class="section-title">
+                <h2>📰 学校新闻</h2>
+                <span class="more">更多 →</span>
+            </div>
+
+            <div class="news-grid" id="newsGrid">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination" id="pagination">
+                <button id="prevPage" disabled>‹ 上一页</button>
+                <span id="pageNumbers"></span>
+                <button id="nextPage">下一页 ›</button>
+            </div>
+        </section>
+
+        <!-- 额外功能：学号姓名再次展示（确保出现） -->
+        <div style="text-align:right; font-size:13px; color:#aaa; padding:8px 0; border-top:1px solid #eef1f5; margin:10px 0 30px;">
+            实验人：郑培杰（24215220213） | Web编程技术 · 补考
+        </div>
+
+    </main>
+
+    <!-- ===== 底部 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="student-badge">郑培杰 · 24215220213</div>
+            <p style="margin-bottom:6px;">广东东软学院 · 学校官网复现设计 · 补考实验报告</p>
+            <p style="font-size:13px; color:#888;">© 2026 实验作品 · 仅用于课程考核</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. 数据：新闻列表（模拟多篇）
+        // ============================================================
+        const allNews = [
+            { title: "我校在2026年广东省大学生创新创业大赛中荣获金奖", date: "2026-06-28" },
+            { title: "广东东软学院与华为技术有限公司签署战略合作协议", date: "2026-06-25" },
+            { title: "2026届毕业生毕业典礼暨学位授予仪式隆重举行", date: "2026-06-22" },
+            { title: "我校新增人工智能、数据科学两个本科专业", date: "2026-06-18" },
+            { title: "第六届校园文化节圆满落幕，参与人数创历史新高", date: "2026-06-15" },
+            { title: "学校体育馆正式启用，将承办省级大学生篮球联赛", date: "2026-06-12" },
+            { title: "国际交流与合作处举办海外留学项目说明会", date: "2026-06-08" },
+            { title: "2026年教师教学能力大赛决赛结果公示", date: "2026-06-05" },
+            { title: "东软学子在ACM程序设计竞赛中再获佳绩", date: "2026-06-01" },
+            { title: "校园智慧交通系统升级完成，通行效率提升30%", date: "2026-05-28" },
+            { title: "党委理论学习中心组开展党纪学习教育专题会", date: "2026-05-25" },
+            { title: "2026年秋季学期教材征订工作正式启动", date: "2026-05-22" },
+        ];
+
+        // ============================================================
+        // 2. 状态
+        // ============================================================
+        let currentPage = 1;
+        const pageSize = 5; // 每页5条
+        let filteredNews = [...allNews]; // 默认全部
+
+        // DOM 引用
+        const gridEl = document.getElementById('newsGrid');
+        const prevBtn = document.getElementById('prevPage');
+        const nextBtn = document.getElementById('nextPage');
+        const pageNumbersEl = document.getElementById('pageNumbers');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+
+        // ============================================================
+        // 3. 渲染函数（核心）
+        // ============================================================
+        function renderNews() {
+            const totalItems = filteredNews.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const start = (currentPage - 1) * pageSize;
+            const end = Math.min(start + pageSize, totalItems);
+            const pageData = filteredNews.slice(start, end);
+
+            // 渲染新闻卡片
+            if (pageData.length === 0) {
+                gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 0; color:#999;">暂无相关新闻</div>`;
+            } else {
+                gridEl.innerHTML = pageData.map(item => `
+                        <div class="news-item">
+                            <span class="title">${item.title}</span>
+                            <span class="date">${item.date}</span>
+                        </div>
+                    `).join('');
+            }
+
+            // 渲染分页按钮
+            let pageHtml = '';
+            for (let i = 1; i <= totalPages; i++) {
+                pageHtml += `<button class="${i === currentPage ? 'active-page' : ''}" data-page="${i}">${i}</button>`;
+            }
+            pageNumbersEl.innerHTML = pageHtml;
+
+            // 为分页数字绑定点击事件
+            document.querySelectorAll('#pageNumbers button[data-page]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const page = parseInt(this.dataset.page, 10);
+                    if (page !== currentPage) {
+                        currentPage = page;
+                        renderNews();
+                    }
+                });
+            });
+
+            // 上一页 / 下一页 状态
+            prevBtn.disabled = (currentPage === 1);
+            nextBtn.disabled = (currentPage === totalPages || totalItems === 0);
+
+            // 更新"当前位置"中的新闻数量（可选）
+            const breadcrumbSpan = document.querySelector('.breadcrumb span');
+            if (breadcrumbSpan) {
+                breadcrumbSpan.textContent = `首页 (共 ${filteredNews.length} 篇新闻)`;
+            }
+        }
+
+        // ============================================================
+        // 4. 搜索功能（基础逻辑）
+        // ============================================================
+        function doSearch() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            if (keyword === '') {
+                filteredNews = [...allNews];
+            } else {
+                filteredNews = allNews.filter(item =>
+                    item.title.toLowerCase().includes(keyword)
+                );
+            }
+            currentPage = 1;
+            renderNews();
+        }
+
+        // 搜索按钮点击
+        searchBtn.addEventListener('click', doSearch);
+        // 回车搜索
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                doSearch();
+            }
+        });
+
+        // ============================================================
+        // 5. 轮播图（动态图片效果）
+        // ============================================================
+        let slideIndex = 0;
+        const slidesEl = document.getElementById('carouselSlides');
+        const dots = document.querySelectorAll('#carouselDots span');
+        const totalSlides = 3;
+        let carouselTimer = null;
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            slideIndex = index;
+            slidesEl.style.transform = `translateX(-${index * 33.333}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(slideIndex + 1);
+        }
+
+        // 点击小圆点切换
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.index, 10);
+                goToSlide(idx);
+                resetCarouselTimer();
+            });
+        });
+
+        function resetCarouselTimer() {
+            if (carouselTimer) clearInterval(carouselTimer);
+            carouselTimer = setInterval(nextSlide, 3500);
+        }
+
+        // 初始化轮播 & 自动播放
+        goToSlide(0);
+        resetCarouselTimer();
+
+        // 鼠标悬停暂停
+        const carouselEl = document.getElementById('carousel');
+        carouselEl.addEventListener('mouseenter', () => {
+            if (carouselTimer) clearInterval(carouselTimer);
+        });
+        carouselEl.addEventListener('mouseleave', () => {
+            resetCarouselTimer();
+        });
+
+        // ============================================================
+        // 6. 导航栏点击高亮（模拟分类导航）
+        // ============================================================
+        document.querySelectorAll('.nav-main a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-main a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                // 更新面包屑
+                const breadcrumbSpan = document.querySelector('.breadcrumb span');
+                if (breadcrumbSpan) {
+                    breadcrumbSpan.textContent = this.textContent.trim();
+                }
+                // 简单模拟：点击导航时重置搜索并显示全部新闻
+                searchInput.value = '';
+                filteredNews = [...allNews];
+                currentPage = 1;
+                renderNews();
+            });
+        });
+
+        // ============================================================
+        // 7. 初始化
+        // ============================================================
+        renderNews();
+
+        // 额外：点击"更多"可重置搜索
+        document.querySelector('.more')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            searchInput.value = '';
+            filteredNews = [...allNews];
+            currentPage = 1;
+            renderNews();
+        });
+
+        console.log('✅ 广东东软学院官网复现 —— 郑培杰 24215220213');
+    </script>
+
+</body>
+</html>
